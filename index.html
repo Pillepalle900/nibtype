@@ -1631,19 +1631,53 @@ Viele Grüße!</textarea>
       return out;
     }
 
+    function compressLz4Block(src) {
+      const out = [];
+      let anchor = 0, pos = 0;
+      const hashTable = new Int32Array(4096).fill(-1);
+      const hash4 = (i) => ((src[i] | (src[i + 1] << 8) | (src[i + 2] << 16) | (src[i + 3] << 24)) * 2654435761 >>> 20) & 0xFFF;
+      while (pos + 4 <= src.length) {
+        const h = hash4(pos);
+        const ref = hashTable[h];
+        hashTable[h] = pos;
+        if (ref >= 0 && pos - ref <= 65535 && src[ref] === src[pos] && src[ref + 1] === src[pos + 1] && src[ref + 2] === src[pos + 2] && src[ref + 3] === src[pos + 3]) {
+          let matchLen = 4;
+          while (pos + matchLen < src.length && src[ref + matchLen] === src[pos + matchLen]) matchLen++;
+          const litLen = pos - anchor;
+          const offset = pos - ref;
+          out.push((Math.min(litLen, 15) << 4) | Math.min(matchLen - 4, 15));
+          if (litLen >= 15) {
+            let rem = litLen - 15;
+            while (rem >= 255) { out.push(255); rem -= 255; }
+            out.push(rem);
+          }
+          for (let i = anchor; i < pos; i++) out.push(src[i]);
+          out.push(offset & 0xFF, (offset >> 8) & 0xFF);
+          if (matchLen - 4 >= 15) {
+            let rem = matchLen - 4 - 15;
+            while (rem >= 255) { out.push(255); rem -= 255; }
+            out.push(rem);
+          }
+          pos += matchLen;
+          anchor = pos;
+        } else {
+          pos++;
+        }
+      }
+      const litLen = src.length - anchor;
+      out.push(Math.min(litLen, 15) << 4);
+      if (litLen >= 15) {
+        let rem = litLen - 15;
+        while (rem >= 255) { out.push(255); rem -= 255; }
+        out.push(rem);
+      }
+      for (let i = anchor; i < src.length; i++) out.push(src[i]);
+      return new Uint8Array(out);
+    }
+
     function encodeAppleLz4Bv41(raw) {
       const w = new ByteWriter();
-      const litLen = raw.length;
-      let lz4Block;
-      if (litLen < 15) {
-        lz4Block = concatBytes(new Uint8Array([litLen << 4]), raw);
-      } else {
-        const ext = [0xF0];
-        let rem = litLen - 15;
-        while (rem >= 255) { ext.push(0xFF); rem -= 255; }
-        ext.push(rem);
-        lz4Block = concatBytes(new Uint8Array(ext), raw);
-      }
+      const lz4Block = compressLz4Block(raw);
       w.pushBytes(textEncoder.encode("bv41"));
       w.pushU32LE(raw.length);
       w.pushU32LE(lz4Block.length);
@@ -1800,12 +1834,13 @@ Viele Grüße!</textarea>
       )))));
 
       const zip = new JSZip();
-      zip.file("schema.pb", schemaPb);
-      zip.file("document.info.pb", new Uint8Array(0));
-      zip.file("index.attachments.pb", indexAttachmentsPb);
-      zip.file("index.search.pb", indexSearchPb);
-      zip.file(`search/${attUuid}`, searchMember);
-      zip.file(`attachments/${attUuid}`, pdfBytes);
+      const zOpt = { createFolders: false };
+      zip.file("schema.pb", schemaPb, zOpt);
+      zip.file("document.info.pb", new Uint8Array(0), zOpt);
+      zip.file("index.attachments.pb", indexAttachmentsPb, zOpt);
+      zip.file("index.search.pb", indexSearchPb, zOpt);
+      zip.file(`search/${attUuid}`, searchMember, zOpt);
+      zip.file(`attachments/${attUuid}`, pdfBytes, zOpt);
 
       const [pr, pg, pb] = hexToRgba01(state.paperColor);
       const bgColorMsg = concatBytes(
@@ -1816,7 +1851,9 @@ Viele Grüße!</textarea>
       );
 
       for (let pIdx = 0; pIdx < state.pages.length; pIdx++) {
-        const pageUuid = makeUuid();
+        const basePageUuid = makeUuid().slice(0, 35);
+        const pageUuidCreated = basePageUuid + "9";
+        const pageUuid = basePageUuid + "A";
         const tmplUuid = makeUuid();
         const orderKey = `4cp~${String(pIdx).padStart(4, "0")}`;
 
@@ -1849,9 +1886,9 @@ Viele Grüße!</textarea>
         )))));
 
         // ev_page (f54)
-        eventsChunks.push(pbDelimited(concatBytes(pbStr(1, pageUuid), pbBytes(54, concatBytes(
+        eventsChunks.push(pbDelimited(concatBytes(pbStr(1, pageUuidCreated), pbBytes(54, concatBytes(
           pbStr(1, docUuid),
-          pbStr(2, pageUuid),
+          pbStr(2, pageUuidCreated),
           pbBytes(3, concatBytes(pbStr(1, tmplUuid), pbBytes(2, idMsg(3985476260)))),
           pbBytes(4, concatBytes(pbStr(1, orderKey), pbBytes(2, idMsg(3315008732)))),
           pbFixed64Double(10, tsD++),
@@ -1874,6 +1911,18 @@ Viele Grüße!</textarea>
           pbVarint(14, ts++),
           pbVarint(15, 24),
           pbStr(16, docUuid)
+        )))));
+
+        // ev_updater (f10)
+        eventsChunks.push(pbDelimited(concatBytes(pbStr(1, docUuid), pbBytes(10, concatBytes(
+          pbStr(1, docUuid),
+          pbStr(2, pageUuidCreated),
+          pbStr(3, `PagingViewServiceUpdater:${makeUuid()}`),
+          pbFixed64Double(10, tsD++),
+          pbStr(11, makeUuid()),
+          pbVarint(13, deviceId),
+          pbVarint(14, ts++),
+          pbVarint(15, 24)
         )))));
 
         // Build notes/<PAGE_UUID> using f7 -> f9 polyline + f2 TPL header
@@ -1929,10 +1978,10 @@ Viele Grüße!</textarea>
           );
           noteWriter.pushBytes(pbDelimited(pbBytes(7, innerRec)));
         }
-        zip.file(`notes/${pageUuid}`, noteWriter.toUint8Array());
+        zip.file(`notes/${pageUuid}`, noteWriter.toUint8Array(), zOpt);
       }
 
-      // ev_att_link (f105) & ev_att_done (f103)
+      // ev_att_link (f105), ev_att_done (f103), ev_title (f31)
       eventsChunks.push(pbDelimited(concatBytes(pbStr(1, attUuid), pbBytes(105, concatBytes(
         pbStr(2, docUuid), pbStr(3, attUuid), pbFixed64Double(10, tsD++), pbStr(11, makeUuid()),
         pbVarint(13, deviceId), pbVarint(14, ts++), pbVarint(15, 24)
@@ -1941,14 +1990,19 @@ Viele Grüße!</textarea>
         pbStr(1, attUuid), pbStr(2, docUuid), pbFixed64Double(10, tsD++), pbStr(11, makeUuid()),
         pbVarint(14, 1), pbStr(16, makeUuid()), pbVarint(18, deviceId), pbVarint(19, ts++), pbVarint(20, 24)
       )))));
+      eventsChunks.push(pbDelimited(concatBytes(pbStr(1, docUuid), pbBytes(31, concatBytes(
+        pbStr(1, docUuid),
+        pbBytes(2, concatBytes(pbStr(1, "NibType"), pbBytes(2, concatBytes(pbVarint(1, 2), pbVarint(2, 2010594026))))),
+        pbFixed64Double(10, tsD++), pbStr(11, makeUuid()), pbVarint(13, deviceId), pbVarint(14, ts++), pbVarint(15, 24)
+      )))));
 
-      zip.file("index.notes.pb", concatBytes(...indexNotesChunks));
-      zip.file("index.events.pb", concatBytes(...eventsChunks));
+      zip.file("index.notes.pb", concatBytes(...indexNotesChunks), zOpt);
+      zip.file("index.events.pb", concatBytes(...eventsChunks), zOpt);
 
       const thumbCanvas = document.createElement("canvas");
       renderPageToCanvas(thumbCanvas, 0, 0.55);
       const thumbBlob = await new Promise((res) => thumbCanvas.toBlob(res, "image/jpeg", 0.85));
-      if (thumbBlob) zip.file("thumbnail.jpg", new Uint8Array(await thumbBlob.arrayBuffer()));
+      if (thumbBlob) zip.file("thumbnail.jpg", new Uint8Array(await thumbBlob.arrayBuffer()), zOpt);
 
       return zip.generateAsync({ type: "blob", compression: "DEFLATE" });
     }
