@@ -5,3 +5,9 @@ Thumbs.db
 *.png
 *.log
 .env
+
+# Video-Build: Zwischenstaende und urheberrechtlich geschuetzte Musik nicht einchecken
+video/build/
+video/assets/*.mp3
+video/out/
+__pycache__/
