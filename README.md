@@ -1,6 +1,6 @@
-# TypedHand Studio
+# NibType
 
-**TypedHand Studio** is a single-file, responsive web application for **iPad, Smartphone, and Desktop** that converts keyboard text into **your own natural handwriting** and exports directly as a native **`.goodnotes`** notebook archive, **PDF**, or **PNG**.
+**NibType** is a single-file, responsive web application for **iPad, Smartphone, and Desktop** that converts keyboard text into **your own natural handwriting** and exports directly as a native **`.goodnotes`** notebook archive, **PDF**, or **PNG**.
 
 All processing—including template scanning, stroke vectorization, Apple LZ4 compression, Protobuf wire encoding, and `.goodnotes` archive generation—runs **100% client-side in your browser** with zero backend servers or API keys.
 
@@ -39,7 +39,7 @@ Then open `http://localhost:8080` on your computer, or `http://<YOUR_LOCAL_IP>:8
 ### Option 2: Install on iPad / iPhone (Home Screen Web App)
 1. Open the hosted URL in **Safari** on your iPad or iPhone.
 2. Tap **Share** → **Add to Home Screen**.
-3. Launch **TypedHand** full-screen, draw with your Apple Pencil, and export `.goodnotes` files straight into **Goodnotes** via the iOS Share sheet / Files.
+3. Launch **NibType** full-screen, draw with your Apple Pencil, and export `.goodnotes` files straight into **Goodnotes** via the iOS Share sheet / Files.
 
 ---
 

@@ -1,13 +1,13 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="de">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="TypedHand" />
+  <meta name="apple-mobile-web-app-title" content="NibType" />
   <meta name="theme-color" content="#F4F1EA" />
-  <title>TypedHand Studio — Eigene Handschrift &amp; GoodNotes Export</title>
+  <title>NibType â€” Eigene Handschrift &amp; GoodNotes Export</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <style>
@@ -613,10 +613,10 @@
   <div class="app-shell">
     <header class="topbar">
       <div class="brand">
-        <div class="brand-mark">T</div>
+        <div class="brand-mark">N</div>
         <div class="brand-text">
-          <strong>TypedHand Studio</strong>
-          <span>Tastatur → Deine Handschrift</span>
+          <strong>NibType</strong>
+          <span>Tastatur â†’ Deine Handschrift</span>
         </div>
       </div>
 
@@ -644,20 +644,20 @@
             </div>
             <textarea id="textInput" class="text-input" placeholder="Tippe hier deinen Text ein...">Hallo!
 
-Das ist eine Beispielnotiz aus TypedHand Studio in eigener Handschrift:
+Das ist eine Beispielnotiz aus NibType in eigener Handschrift:
 
-1. Mathematik: a² + b² = c²
-2. Physik: E = m * c²
+1. Mathematik: aÂ² + bÂ² = cÂ²
+2. Physik: E = m * cÂ²
 
-Viele Grüße!</textarea>
+Viele GrÃ¼ÃŸe!</textarea>
 
             <div class="controls-grid">
               <div class="field">
                 <label for="paperFormat">Papierformat</label>
                 <select id="paperFormat">
-                  <option value="a4" selected>A4 (595 × 842 pt)</option>
-                  <option value="letter">US Letter (612 × 792 pt)</option>
-                  <option value="a5">A5 (420 × 595 pt)</option>
+                  <option value="a4" selected>A4 (595 Ã— 842 pt)</option>
+                  <option value="letter">US Letter (612 Ã— 792 pt)</option>
+                  <option value="a5">A5 (420 Ã— 595 pt)</option>
                 </select>
               </div>
               <div class="field">
@@ -670,7 +670,7 @@ Viele Grüße!</textarea>
                 </select>
               </div>
               <div class="field">
-                <label for="fontSize">Schriftgröße (<span id="fontSizeVal">22</span> pt)</label>
+                <label for="fontSize">SchriftgrÃ¶ÃŸe (<span id="fontSizeVal">22</span> pt)</label>
                 <input type="range" id="fontSize" min="14" max="38" value="22" />
               </div>
               <div class="field">
@@ -678,14 +678,14 @@ Viele Grüße!</textarea>
                 <input type="range" id="penWidth" min="1.0" max="5.0" step="0.2" value="2.2" />
               </div>
               <div class="field">
-                <label for="lineHeight">Zeilenabstand (<span id="lineHeightVal">1.45</span>×)</label>
+                <label for="lineHeight">Zeilenabstand (<span id="lineHeightVal">1.45</span>Ã—)</label>
                 <input type="range" id="lineHeight" min="1.1" max="2.2" step="0.05" value="1.45" />
               </div>
               <div class="field">
-                <label for="jitterLevel">Natürliche Variation</label>
+                <label for="jitterLevel">NatÃ¼rliche Variation</label>
                 <select id="jitterLevel">
                   <option value="0.0">Aus (Exakt)</option>
-                  <option value="0.6" selected>Natürlich</option>
+                  <option value="0.6" selected>NatÃ¼rlich</option>
                   <option value="1.2">Lebhaft</option>
                 </select>
               </div>
@@ -694,10 +694,10 @@ Viele Grüße!</textarea>
             <div class="field" style="margin-top: 14px;">
               <label>Tintenfarbe</label>
               <div class="color-row" id="inkSwatches">
-                <button type="button" class="swatch active" data-color="#0D40BF" style="background:#0D40BF" title="Füller-Blau"></button>
+                <button type="button" class="swatch active" data-color="#0D40BF" style="background:#0D40BF" title="FÃ¼ller-Blau"></button>
                 <button type="button" class="swatch" data-color="#16161A" style="background:#16161A" title="Tiefschwarz"></button>
                 <button type="button" class="swatch" data-color="#B91C1C" style="background:#B91C1C" title="Karmesinrot"></button>
-                <button type="button" class="swatch" data-color="#15803D" style="background:#15803D" title="Waldgrün"></button>
+                <button type="button" class="swatch" data-color="#15803D" style="background:#15803D" title="WaldgrÃ¼n"></button>
                 <input type="color" id="inkCustom" value="#0D40BF" style="width:32px;height:30px;padding:0;border:none;background:none;cursor:pointer;" title="Eigene Farbe" />
               </div>
             </div>
@@ -705,7 +705,7 @@ Viele Grüße!</textarea>
             <div class="field" style="margin-top: 12px;">
               <label>Papierfarbe</label>
               <div class="color-row" id="paperSwatches">
-                <button type="button" class="swatch active" data-paper="#FFFFFF" style="background:#FFFFFF;border-color:#D4D0C8" title="Weiß"></button>
+                <button type="button" class="swatch active" data-paper="#FFFFFF" style="background:#FFFFFF;border-color:#D4D0C8" title="WeiÃŸ"></button>
                 <button type="button" class="swatch" data-paper="#FAF6EB" style="background:#FAF6EB;border-color:#D4D0C8" title="Elfenbein"></button>
                 <button type="button" class="swatch" data-paper="#1E2026" style="background:#1E2026" title="Dunkel"></button>
               </div>
@@ -724,9 +724,9 @@ Viele Grüße!</textarea>
             <div class="card-header">
               <h2 class="card-title">Live-Vorschau</h2>
               <div style="display:flex;align-items:center;gap:8px;font-weight:600;font-size:13px;">
-                <button type="button" class="sm" id="btnPrevPage">‹</button>
+                <button type="button" class="sm" id="btnPrevPage">â€¹</button>
                 <span id="pageIndicator">Seite 1 / 1</span>
-                <button type="button" class="sm" id="btnNextPage">›</button>
+                <button type="button" class="sm" id="btnNextPage">â€º</button>
               </div>
             </div>
             <div class="canvas-wrap">
@@ -742,14 +742,14 @@ Viele Grüße!</textarea>
           <div class="step-card">
             <div style="display:flex;align-items:center;gap:10px;">
               <span class="step-num">1</span>
-              <strong style="font-size:16px;">Vorlage herunterladen &amp; ausfüllen</strong>
+              <strong style="font-size:16px;">Vorlage herunterladen &amp; ausfÃ¼llen</strong>
             </div>
             <p style="margin:0;color:var(--ink-muted);font-size:14px;">
-              Lade die A4-Handschrift-Vorlage herunter. Du kannst sie direkt auf dem iPad in <strong>GoodNotes / Fotos</strong> mit dem Apple Pencil ausfüllen oder ausdrucken, mit einem dunklen Stift beschreiben und abfotografieren.
+              Lade die A4-Handschrift-Vorlage herunter. Du kannst sie direkt auf dem iPad in <strong>GoodNotes / Fotos</strong> mit dem Apple Pencil ausfÃ¼llen oder ausdrucken, mit einem dunklen Stift beschreiben und abfotografieren.
             </p>
             <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px;">
               <button type="button" class="dark" id="btnDownloadTemplatePng" style="flex:1;">
-                Vorlage als PNG (für iPad)
+                Vorlage als PNG (fÃ¼r iPad)
               </button>
               <button type="button" id="btnDownloadTemplatePdf" style="flex:1;">
                 Vorlage als PDF (Druck)
@@ -760,13 +760,13 @@ Viele Grüße!</textarea>
           <div class="step-card">
             <div style="display:flex;align-items:center;gap:10px;">
               <span class="step-num">2</span>
-              <strong style="font-size:16px;">Ausgefüllte Vorlage hochladen</strong>
+              <strong style="font-size:16px;">AusgefÃ¼llte Vorlage hochladen</strong>
             </div>
             <p style="margin:0;color:var(--ink-muted);font-size:14px;">
               Die App erkennt automatisch die 4 Eck-Markierungen, schneidet jedes Feld aus und vektorisiert deine Handschrift direkt im Browser.
             </p>
             <div class="dropzone" id="templateDropzone">
-              <strong>Bild oder Foto auswählen / hierher ziehen</strong>
+              <strong>Bild oder Foto auswÃ¤hlen / hierher ziehen</strong>
               <span>PNG, JPG oder Foto aus der iPad/iPhone-Mediathek</span>
               <input type="file" id="templateUploadInput" accept="image/*" hidden />
             </div>
@@ -777,8 +777,8 @@ Viele Grüße!</textarea>
           <div class="card-header">
             <h2 class="card-title">Erkannte Zeichen aus deiner Handschrift</h2>
             <div style="display:flex;gap:8px;">
-              <button type="button" class="sm" id="btnResetGlyphs">Zurücksetzen</button>
-              <button type="button" class="primary sm" id="btnGoWriteAfterUpload">Jetzt schreiben ›</button>
+              <button type="button" class="sm" id="btnResetGlyphs">ZurÃ¼cksetzen</button>
+              <button type="button" class="primary sm" id="btnGoWriteAfterUpload">Jetzt schreiben â€º</button>
             </div>
           </div>
           <div class="progress-bar"><div class="progress-fill" id="tplProgressFill"></div></div>
@@ -802,9 +802,9 @@ Viele Grüße!</textarea>
               <canvas id="glyphPad"></canvas>
             </div>
             <div class="pad-actions">
-              <button type="button" id="btnPadUndo">Rückgängig</button>
-              <button type="button" id="btnPadClear">Löschen</button>
-              <button type="button" class="primary" id="btnPadSaveNext">Speichern &amp; Weiter ›</button>
+              <button type="button" id="btnPadUndo">RÃ¼ckgÃ¤ngig</button>
+              <button type="button" id="btnPadClear">LÃ¶schen</button>
+              <button type="button" class="primary" id="btnPadSaveNext">Speichern &amp; Weiter â€º</button>
             </div>
             <div class="pad-actions" style="margin-top:8px;">
               <button type="button" class="sm" id="btnExportProfile">Profil sichern (.json)</button>
@@ -827,11 +827,11 @@ Viele Grüße!</textarea>
 
     <nav class="bottom-nav" aria-label="Mobile Navigation">
       <button type="button" class="active" data-tab="write">
-        <span style="font-size:18px;">✎</span>
+        <span style="font-size:18px;">âœŽ</span>
         <span>Schreiben</span>
       </button>
       <button type="button" data-tab="template">
-        <span style="font-size:18px;">⊞</span>
+        <span style="font-size:18px;">âŠž</span>
         <span>Vorlage</span>
       </button>
       <button type="button" data-tab="handwriting">
@@ -857,12 +857,12 @@ Viele Grüße!</textarea>
     const CHARSET = (
       "ABCDEFGHIJKLMNOPQRSTUVWXYZ" +
       "abcdefghijklmnopqrstuvwxyz" +
-      "ÄÖÜäöüß" +
+      "Ã„Ã–ÃœÃ¤Ã¶Ã¼ÃŸ" +
       "0123456789" +
-      ".,!?:;-+*/=()[]'\"²³€"
+      ".,!?:;-+*/=()[]'\"Â²Â³â‚¬"
     ).split("");
 
-    const STORAGE_KEY = "typedhand_studio_glyphs_v1";
+    const STORAGE_KEY = "NibType_studio_glyphs_v1";
 
     const state = {
       activeTab: "write",
@@ -986,18 +986,18 @@ Viele Grüße!</textarea>
       "]": [[[0.16,0.12],[0.32,0.12],[0.32,0.80],[0.16,0.80]]],
       "'": [[[0.20,0.14],[0.16,0.30]]],
       '"': [[[0.14,0.14],[0.10,0.30]], [[0.28,0.14],[0.24,0.30]]],
-      "²": [[[0.10,0.22],[0.22,0.12],[0.32,0.18],[0.12,0.36],[0.34,0.36]]],
-      "³": [[[0.12,0.16],[0.26,0.12],[0.32,0.22],[0.20,0.26],[0.32,0.32],[0.24,0.40],[0.12,0.38]]],
-      "€": [[[0.46,0.20],[0.30,0.12],[0.16,0.26],[0.14,0.58],[0.28,0.75],[0.46,0.66]], [[0.06,0.38],[0.36,0.38]], [[0.06,0.52],[0.32,0.52]]],
-      "ß": [[[0.12,0.75],[0.12,0.18],[0.26,0.12],[0.38,0.22],[0.26,0.38],[0.42,0.48],[0.44,0.66],[0.28,0.75],[0.16,0.70]]],
+      "Â²": [[[0.10,0.22],[0.22,0.12],[0.32,0.18],[0.12,0.36],[0.34,0.36]]],
+      "Â³": [[[0.12,0.16],[0.26,0.12],[0.32,0.22],[0.20,0.26],[0.32,0.32],[0.24,0.40],[0.12,0.38]]],
+      "â‚¬": [[[0.46,0.20],[0.30,0.12],[0.16,0.26],[0.14,0.58],[0.28,0.75],[0.46,0.66]], [[0.06,0.38],[0.36,0.38]], [[0.06,0.52],[0.32,0.52]]],
+      "ÃŸ": [[[0.12,0.75],[0.12,0.18],[0.26,0.12],[0.38,0.22],[0.26,0.38],[0.42,0.48],[0.44,0.66],[0.28,0.75],[0.16,0.70]]],
     };
 
-    BUILTIN_STROKES["ä"] = [...BUILTIN_STROKES["a"], [[0.18,0.22],[0.19,0.26]], [[0.34,0.22],[0.35,0.26]]];
-    BUILTIN_STROKES["ö"] = [...BUILTIN_STROKES["o"], [[0.18,0.22],[0.19,0.26]], [[0.34,0.22],[0.35,0.26]]];
-    BUILTIN_STROKES["ü"] = [...BUILTIN_STROKES["u"], [[0.18,0.22],[0.19,0.26]], [[0.34,0.22],[0.35,0.26]]];
-    BUILTIN_STROKES["Ä"] = [...BUILTIN_STROKES["A"], [[0.20,0.03],[0.21,0.07]], [[0.38,0.03],[0.39,0.07]]];
-    BUILTIN_STROKES["Ö"] = [...BUILTIN_STROKES["O"], [[0.20,0.03],[0.21,0.07]], [[0.38,0.03],[0.39,0.07]]];
-    BUILTIN_STROKES["Ü"] = [...BUILTIN_STROKES["U"], [[0.20,0.03],[0.21,0.07]], [[0.38,0.03],[0.39,0.07]]];
+    BUILTIN_STROKES["Ã¤"] = [...BUILTIN_STROKES["a"], [[0.18,0.22],[0.19,0.26]], [[0.34,0.22],[0.35,0.26]]];
+    BUILTIN_STROKES["Ã¶"] = [...BUILTIN_STROKES["o"], [[0.18,0.22],[0.19,0.26]], [[0.34,0.22],[0.35,0.26]]];
+    BUILTIN_STROKES["Ã¼"] = [...BUILTIN_STROKES["u"], [[0.18,0.22],[0.19,0.26]], [[0.34,0.22],[0.35,0.26]]];
+    BUILTIN_STROKES["Ã„"] = [...BUILTIN_STROKES["A"], [[0.20,0.03],[0.21,0.07]], [[0.38,0.03],[0.39,0.07]]];
+    BUILTIN_STROKES["Ã–"] = [...BUILTIN_STROKES["O"], [[0.20,0.03],[0.21,0.07]], [[0.38,0.03],[0.39,0.07]]];
+    BUILTIN_STROKES["Ãœ"] = [...BUILTIN_STROKES["U"], [[0.20,0.03],[0.21,0.07]], [[0.38,0.03],[0.39,0.07]]];
 
     function subdivideStroke(pts, step = 0.04) {
       if (pts.length < 2) return pts;
@@ -1075,10 +1075,10 @@ Viele Grüße!</textarea>
       // Title
       ctx.fillStyle = "#16161A";
       ctx.font = "bold 40px -apple-system, BlinkMacSystemFont, sans-serif";
-      ctx.fillText("TypedHand Studio — Handschrift-Vorlage", 140, 118);
+      ctx.fillText("NibType â€” Handschrift-Vorlage", 140, 118);
       ctx.fillStyle = "#68635A";
       ctx.font = "24px -apple-system, BlinkMacSystemFont, sans-serif";
-      ctx.fillText("Schreibe jedes Zeichen in das weiße Feld auf die blaue Grundlinie (nicht über den Rand).", 140, 162);
+      ctx.fillText("Schreibe jedes Zeichen in das weiÃŸe Feld auf die blaue Grundlinie (nicht Ã¼ber den Rand).", 140, 162);
 
       const cellW = TPL_CFG.gridW / TPL_CFG.cols;
       const cellH = TPL_CFG.gridH / TPL_CFG.rows;
@@ -1134,7 +1134,7 @@ Viele Grüße!</textarea>
       const c = renderTemplateCanvas();
       c.toBlob((blob) => {
         if (blob) {
-          downloadBlob(blob, "TypedHand_Vorlage.png");
+          downloadBlob(blob, "NibType_Vorlage.png");
           showToast("Vorlage (PNG) heruntergeladen!");
         }
       }, "image/png");
@@ -1142,14 +1142,14 @@ Viele Grüße!</textarea>
 
     function downloadTemplatePdf() {
       if (!window.jspdf) {
-        showToast("jsPDF nicht verfügbar.");
+        showToast("jsPDF nicht verfÃ¼gbar.");
         return;
       }
       const c = renderTemplateCanvas();
       const { jsPDF } = window.jspdf;
       const pdf = new jsPDF({ orientation: "portrait", unit: "pt", format: "a4" });
       pdf.addImage(c.toDataURL("image/png"), "PNG", 0, 0, 595.28, 841.89);
-      pdf.save("TypedHand_Vorlage.pdf");
+      pdf.save("NibType_Vorlage.pdf");
       showToast("Vorlage (PDF) heruntergeladen!");
     }
 
@@ -1460,7 +1460,7 @@ Viele Grüße!</textarea>
         : "Ohne Eck-Marker (Vollbild-Mapping)";
       document.getElementById("tplStatusText").textContent =
         `${extractedCount} von ${CHARSET.length} Zeichen extrahiert (${markerNote}).`;
-      showToast(`${extractedCount} Handschrift-Zeichen übernommen!`);
+      showToast(`${extractedCount} Handschrift-Zeichen Ã¼bernommen!`);
     }
 
     function renderTemplatePreview() {
@@ -1942,7 +1942,7 @@ Viele Grüße!</textarea>
       let ts = 1797448267848;
 
       eventsChunks.push(pbDelimited(concatBytes(pbStr(1, docUuid), pbBytes(30, concatBytes(
-        pbStr(1, docUuid), pbBytes(2, pbStr(1, "TypedHand Studio")), pbVarint(14, ts++), pbVarint(20, 24)
+        pbStr(1, docUuid), pbBytes(2, pbStr(1, "NibType")), pbVarint(14, ts++), pbVarint(20, 24)
       )))));
 
       eventsChunks.push(pbDelimited(concatBytes(pbStr(1, attUuid), pbBytes(6, concatBytes(
@@ -2020,7 +2020,7 @@ Viele Grüße!</textarea>
       try {
         showToast("Erstelle .goodnotes-Archiv...");
         const blob = await buildGoodNotesZipBlob();
-        downloadBlob(blob, "TypedHand_Notiz.goodnotes");
+        downloadBlob(blob, "NibType_Notiz.goodnotes");
         showToast(`Fertig! ${state.pages.length} Seite(n) als .goodnotes exportiert.`);
       } catch (err) {
         console.error(err);
@@ -2030,12 +2030,12 @@ Viele Grüße!</textarea>
 
     function handleExportPng() {
       document.getElementById("previewCanvas").toBlob((blob) => {
-        if (blob) { downloadBlob(blob, `TypedHand_Seite_${state.currentPage + 1}.png`); showToast("PNG heruntergeladen."); }
+        if (blob) { downloadBlob(blob, `NibType_Seite_${state.currentPage + 1}.png`); showToast("PNG heruntergeladen."); }
       }, "image/png");
     }
 
     function handleExportPdf() {
-      if (!window.jspdf) { showToast("jsPDF nicht verfügbar."); return; }
+      if (!window.jspdf) { showToast("jsPDF nicht verfÃ¼gbar."); return; }
       const fmt = PAPER_SIZES[document.getElementById("paperFormat").value];
       const { jsPDF } = window.jspdf;
       const pdf = new jsPDF({ orientation: fmt.widthPt > fmt.heightPt ? "landscape" : "portrait", unit: "pt", format: [fmt.widthPt, fmt.heightPt] });
@@ -2045,7 +2045,7 @@ Viele Grüße!</textarea>
         renderPageToCanvas(tmp, i, 2.0);
         pdf.addImage(tmp.toDataURL("image/jpeg", 0.92), "JPEG", 0, 0, fmt.widthPt, fmt.heightPt);
       }
-      pdf.save("TypedHand_Notiz.pdf");
+      pdf.save("NibType_Notiz.pdf");
       showToast("PDF heruntergeladen.");
     }
 
@@ -2253,7 +2253,7 @@ Viele Grüße!</textarea>
         renderTemplatePreview();
         renderGlyphGrid();
         updatePreview();
-        showToast("Aufgenommene Handschrift zurückgesetzt.");
+        showToast("Aufgenommene Handschrift zurÃ¼ckgesetzt.");
       });
 
       const dz = document.getElementById("templateDropzone");
@@ -2309,12 +2309,12 @@ Viele Grüße!</textarea>
         saveCurrentPadGlyph();
         const nextChar = CHARSET[(CHARSET.indexOf(state.selectedGlyph) + 1) % CHARSET.length];
         selectGlyph(nextChar);
-        showToast(`Gespeichert! Nächstes Zeichen: ${nextChar}`);
+        showToast(`Gespeichert! NÃ¤chstes Zeichen: ${nextChar}`);
       });
 
       document.getElementById("btnExportProfile").addEventListener("click", () => {
         const blob = new Blob([JSON.stringify(state.customGlyphs, null, 2)], { type: "application/json" });
-        downloadBlob(blob, "typedhand_handschrift.json");
+        downloadBlob(blob, "NibType_handschrift.json");
         showToast("Handschrift-Profil exportiert.");
       });
       document.getElementById("btnImportProfile").addEventListener("click", () => document.getElementById("importProfileInput").click());
@@ -2329,7 +2329,7 @@ Viele Grüße!</textarea>
           updatePreview();
           showToast("Handschrift-Profil geladen!");
         } catch {
-          showToast("Ungültige JSON-Datei.");
+          showToast("UngÃ¼ltige JSON-Datei.");
         }
       });
 
