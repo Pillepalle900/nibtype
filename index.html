@@ -1636,13 +1636,13 @@ Viele Grüße!</textarea>
       let anchor = 0, pos = 0;
       const hashTable = new Int32Array(4096).fill(-1);
       const hash4 = (i) => ((src[i] | (src[i + 1] << 8) | (src[i + 2] << 16) | (src[i + 3] << 24)) * 2654435761 >>> 20) & 0xFFF;
-      while (pos + 4 <= src.length) {
+      while (pos + 12 <= src.length) {
         const h = hash4(pos);
         const ref = hashTable[h];
         hashTable[h] = pos;
         if (ref >= 0 && pos - ref <= 65535 && src[ref] === src[pos] && src[ref + 1] === src[pos + 1] && src[ref + 2] === src[pos + 2] && src[ref + 3] === src[pos + 3]) {
           let matchLen = 4;
-          while (pos + matchLen < src.length && src[ref + matchLen] === src[pos + matchLen]) matchLen++;
+          while (pos + matchLen <= src.length - 5 && src[ref + matchLen] === src[pos + matchLen]) matchLen++;
           const litLen = pos - anchor;
           const offset = pos - ref;
           out.push((Math.min(litLen, 15) << 4) | Math.min(matchLen - 4, 15));
