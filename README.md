@@ -17,7 +17,9 @@ All processing—including template scanning, stroke vectorization, Apple LZ4 co
   - Unrecorded characters automatically fall back to a built-in vector handwriting font.
   - Auto-saves in `localStorage`, with JSON profile export/import to move your handwriting across devices.
 - **Live Multi-Page Handwriting Preview:**
-  - Configurable paper sizes (**A4**, **US Letter**, **A5**), rulings (**Lined**, **Grid**, **Dotted**, **Blank**), paper colors, ink colors, font size, pen thickness, line spacing, and natural organic jitter.
+  - **9 Paper Formats:** A4 (Portrait & Landscape), A3 (Portrait & Landscape), A5, B5, US Letter, US Legal, and GoodNotes iPad 4:3.
+  - **8 Paper Rulings:** Lined, Wide Lined, Grid (5 mm), Large Grid (10 mm), Dotted, Cornell Notes, Music Staff, and Blank.
+  - **Full Typography & Style Controls:** Custom notebook title, font size, pen thickness, line height, letter spacing, slant angle (`-12°` to `+15°`), organic variation/jitter, quick text presets, live character/stroke counter, and ink/paper color swatches (including dark paper).
 - **Native `.goodnotes` Exporter:**
   - Generates a valid `.goodnotes` ZIP archive directly in the browser using `JSZip`.
   - Encodes `schema.pb`, `document.info.pb`, `index.notes.pb`, `index.attachments.pb`, `index.search.pb`, `search/<UUID>`, `index.events.pb`, a multi-page vector background PDF (`attachments/<UUID>` with `/MediaBox` & ruling), per-page stroke records (`notes/<UUID>`), and `thumbnail.jpg`.

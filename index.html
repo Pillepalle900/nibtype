@@ -290,7 +290,7 @@
       color: var(--ink-muted);
     }
 
-    select, input[type="range"] {
+    select, input[type="range"], input[type="text"] {
       width: 100%;
       min-height: 38px;
       border-radius: 10px;
@@ -299,6 +299,28 @@
       color: var(--ink);
       padding: 6px 10px;
       font-size: 14px;
+      font-family: inherit;
+    }
+
+    .preset-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .preset-btn {
+      min-height: 28px;
+      padding: 4px 10px;
+      font-size: 12px;
+      border-radius: 999px;
+      background: var(--surface-tint);
+      color: var(--ink-muted);
+    }
+
+    .preset-btn:hover {
+      background: var(--surface-2);
+      color: var(--ink);
     }
 
     .color-row {
@@ -632,6 +654,12 @@
               <h2 class="card-title">Tastaturtext</h2>
               <span class="badge" id="activeFontBadge">Standard-Handschrift</span>
             </div>
+            <div class="preset-row">
+              <button type="button" class="preset-btn" data-preset="note">Notiz</button>
+              <button type="button" class="preset-btn" data-preset="math">Mathe</button>
+              <button type="button" class="preset-btn" data-preset="cornell">Cornell</button>
+              <button type="button" class="preset-btn" data-preset="clear">Leeren</button>
+            </div>
             <textarea id="textInput" class="text-input" placeholder="Tippe hier deinen Text ein...">Hallo!
 
 Das ist eine Beispielnotiz aus NibType in eigener Handschrift:
@@ -642,20 +670,34 @@ Das ist eine Beispielnotiz aus NibType in eigener Handschrift:
 Viele Grüße!</textarea>
 
             <div class="controls-grid">
+              <div class="field" style="grid-column: 1 / -1;">
+                <label for="docTitle">Dokumentname</label>
+                <input type="text" id="docTitle" value="NibType_Notiz" placeholder="Name des Notizbuchs" />
+              </div>
               <div class="field">
                 <label for="paperFormat">Papierformat</label>
                 <select id="paperFormat">
-                  <option value="a4" selected>A4 (595 × 842 pt)</option>
+                  <option value="a4" selected>A4 Hochformat (595 × 842 pt)</option>
+                  <option value="a4_land">A4 Querformat (842 × 595 pt)</option>
+                  <option value="a3">A3 Hochformat (842 × 1191 pt)</option>
+                  <option value="a3_land">A3 Querformat (1191 × 842 pt)</option>
+                  <option value="a5">A5 Hochformat (420 × 595 pt)</option>
+                  <option value="b5">B5 (499 × 709 pt)</option>
                   <option value="letter">US Letter (612 × 792 pt)</option>
-                  <option value="a5">A5 (420 × 595 pt)</option>
+                  <option value="legal">US Legal (612 × 1008 pt)</option>
+                  <option value="ipad">GoodNotes iPad 4:3 (768 × 1024 pt)</option>
                 </select>
               </div>
               <div class="field">
-                <label for="paperRuling">Linierung</label>
+                <label for="paperRuling">Linierung / Vorlage</label>
                 <select id="paperRuling">
                   <option value="lined" selected>Liniert</option>
+                  <option value="lined_wide">Liniert weit</option>
                   <option value="grid">Kariert (5 mm)</option>
+                  <option value="grid_large">Kariert groß (10 mm)</option>
                   <option value="dotted">Punktiert</option>
+                  <option value="cornell">Cornell-Notizen</option>
+                  <option value="music">Notenpapier</option>
                   <option value="blank">Blanko</option>
                 </select>
               </div>
@@ -670,6 +712,14 @@ Viele Grüße!</textarea>
               <div class="field">
                 <label for="lineHeight">Zeilenabstand (<span id="lineHeightVal">1.45</span>×)</label>
                 <input type="range" id="lineHeight" min="1.1" max="2.2" step="0.05" value="1.45" />
+              </div>
+              <div class="field">
+                <label for="letterSpacing">Zeichenabstand (<span id="letterSpacingVal">1.00</span>×)</label>
+                <input type="range" id="letterSpacing" min="0.80" max="1.35" step="0.05" value="1.00" />
+              </div>
+              <div class="field">
+                <label for="slantAngle">Neigung (<span id="slantAngleVal">4</span>°)</label>
+                <input type="range" id="slantAngle" min="-12" max="15" step="1" value="4" />
               </div>
               <div class="field">
                 <label for="jitterLevel">Natürliche Variation</label>
@@ -688,6 +738,8 @@ Viele Grüße!</textarea>
                 <button type="button" class="swatch" data-color="#16161A" style="background:#16161A" title="Tiefschwarz"></button>
                 <button type="button" class="swatch" data-color="#B91C1C" style="background:#B91C1C" title="Karmesinrot"></button>
                 <button type="button" class="swatch" data-color="#15803D" style="background:#15803D" title="Waldgrün"></button>
+                <button type="button" class="swatch" data-color="#6D28D9" style="background:#6D28D9" title="Violett"></button>
+                <button type="button" class="swatch" data-color="#F8FAFC" style="background:#F8FAFC;border-color:#CBD5E1" title="Kreide-Weiß"></button>
                 <input type="color" id="inkCustom" value="#0D40BF" style="width:32px;height:30px;padding:0;border:none;background:none;cursor:pointer;" title="Eigene Farbe" />
               </div>
             </div>
@@ -697,6 +749,8 @@ Viele Grüße!</textarea>
               <div class="color-row" id="paperSwatches">
                 <button type="button" class="swatch active" data-paper="#FFFFFF" style="background:#FFFFFF;border-color:#D4D0C8" title="Weiß"></button>
                 <button type="button" class="swatch" data-paper="#FAF6EB" style="background:#FAF6EB;border-color:#D4D0C8" title="Elfenbein"></button>
+                <button type="button" class="swatch" data-paper="#F3EAD8" style="background:#F3EAD8;border-color:#D4D0C8" title="Warm-Beige"></button>
+                <button type="button" class="swatch" data-paper="#172554" style="background:#172554" title="Nachtblau"></button>
                 <button type="button" class="swatch" data-paper="#1E2026" style="background:#1E2026" title="Dunkel"></button>
               </div>
             </div>
@@ -712,7 +766,10 @@ Viele Grüße!</textarea>
 
           <div class="card">
             <div class="card-header">
-              <h2 class="card-title">Live-Vorschau</h2>
+              <div>
+                <h2 class="card-title">Live-Vorschau</h2>
+                <span id="statsIndicator" style="font-size:11px;color:var(--ink-muted);">0 Zeichen · 0 Striche</span>
+              </div>
               <div style="display:flex;align-items:center;gap:8px;font-weight:600;font-size:13px;">
                 <button type="button" class="sm" id="btnPrevPage">‹</button>
                 <span id="pageIndicator">Seite 1 / 1</span>
@@ -842,8 +899,14 @@ Viele Grüße!</textarea>
     // =========================================================================
     const PAPER_SIZES = {
       a4: { widthPt: 595.28, heightPt: 841.89, label: "A4" },
-      letter: { widthPt: 612.0, heightPt: 792.0, label: "Letter" },
+      a4_land: { widthPt: 841.89, heightPt: 595.28, label: "A4 Quer" },
+      a3: { widthPt: 841.89, heightPt: 1190.55, label: "A3" },
+      a3_land: { widthPt: 1190.55, heightPt: 841.89, label: "A3 Quer" },
       a5: { widthPt: 419.53, heightPt: 595.28, label: "A5" },
+      b5: { widthPt: 498.90, heightPt: 708.66, label: "B5" },
+      letter: { widthPt: 612.0, heightPt: 792.0, label: "Letter" },
+      legal: { widthPt: 612.0, heightPt: 1008.0, label: "Legal" },
+      ipad: { widthPt: 768.0, heightPt: 1024.0, label: "iPad 4:3" },
     };
 
     const CHARSET = (
@@ -1398,18 +1461,23 @@ Viele Grüße!</textarea>
     }
 
     function layoutPages() {
-      const fmt = PAPER_SIZES[document.getElementById("paperFormat").value];
+      const fmt = PAPER_SIZES[document.getElementById("paperFormat").value] || PAPER_SIZES.a4;
+      const ruling = document.getElementById("paperRuling").value;
       const fontSize = parseFloat(document.getElementById("fontSize").value);
       const penWidth = parseFloat(document.getElementById("penWidth").value);
       const lineMult = parseFloat(document.getElementById("lineHeight").value);
+      const letterSp = parseFloat((document.getElementById("letterSpacing") || {}).value || 1.0);
+      const baseSlant = Math.tan((parseFloat((document.getElementById("slantAngle") || {}).value || 4) * Math.PI) / 180);
       const jitter = parseFloat(document.getElementById("jitterLevel").value);
       const text = document.getElementById("textInput").value;
 
-      const marginX = fmt.widthPt * 0.085;
-      const marginTop = fmt.heightPt * 0.085;
-      const marginBottom = fmt.heightPt * 0.08;
-      const maxX = fmt.widthPt - marginX;
-      const lineStep = fontSize * lineMult;
+      const marginX = ruling === "cornell" ? fmt.widthPt * 0.28 : fmt.widthPt * 0.085;
+      const marginRight = fmt.widthPt * 0.075;
+      const marginTop = ruling === "cornell" ? fmt.heightPt * 0.12 : fmt.heightPt * 0.085;
+      const marginBottom = ruling === "cornell" ? fmt.heightPt * 0.17 : fmt.heightPt * 0.08;
+      const maxX = fmt.widthPt - marginRight;
+      const effMult = ruling === "lined_wide" ? lineMult * 1.35 : lineMult;
+      const lineStep = fontSize * effMult;
 
       const pages = [{ strokes: [] }];
       let pageIdx = 0;
@@ -1434,22 +1502,22 @@ Viele Grüße!</textarea>
         for (const token of words) {
           if (token === "") continue;
           if (/^\s+$/.test(token)) {
-            for (const sp of token) cursorX += sp === "\t" ? fontSize * 1.1 : fontSize * 0.34;
+            for (const sp of token) cursorX += (sp === "\t" ? fontSize * 1.1 : fontSize * 0.34) * letterSp;
             continue;
           }
 
           let wordW = 0;
-          for (const ch of token) wordW += getGlyphStrokes(ch).advance * fontSize;
+          for (const ch of token) wordW += getGlyphStrokes(ch).advance * fontSize * letterSp;
           if (cursorX > marginX && cursorX + wordW > maxX) newLine();
 
           for (const ch of token) {
             const glyph = getGlyphStrokes(ch);
-            const adv = glyph.advance * fontSize;
+            const adv = glyph.advance * fontSize * letterSp;
             if (cursorX + adv > maxX && cursorX > marginX) newLine();
 
             const jY = seededNoise(charCounter, 1) * jitter * 1.1;
             const jScale = 1 + seededNoise(charCounter, 2) * jitter * 0.04;
-            const jSlant = seededNoise(charCounter, 3) * jitter * 0.04;
+            const jSlant = baseSlant + seededNoise(charCounter, 3) * jitter * 0.04;
             charCounter++;
 
             for (const stroke of glyph.strokes) {
@@ -1499,19 +1567,21 @@ Viele Grüße!</textarea>
       ctx.fillRect(0, 0, fmt.widthPt, fmt.heightPt);
 
       const dark = isDarkColor(state.paperColor);
-      const ruleColor = dark ? "rgba(255,255,255,0.14)" : "rgba(120,130,150,0.22)";
-      const marginColor = dark ? "rgba(248,113,113,0.22)" : "rgba(220,80,80,0.22)";
-      const marginX = fmt.widthPt * 0.085, marginTop = fmt.heightPt * 0.085, lineStep = fontSize * lineMult;
+      const ruleColor = dark ? "rgba(255,255,255,0.16)" : "rgba(120,130,150,0.24)";
+      const marginColor = dark ? "rgba(248,113,113,0.28)" : "rgba(220,80,80,0.25)";
+      const marginX = fmt.widthPt * 0.085, marginTop = fmt.heightPt * 0.085;
+      const effMult = ruling === "lined_wide" ? lineMult * 1.35 : lineMult;
+      const lineStep = fontSize * effMult;
 
-      if (ruling === "lined") {
+      if (ruling === "lined" || ruling === "lined_wide") {
         ctx.strokeStyle = ruleColor; ctx.lineWidth = 0.7;
         for (let y = marginTop + fontSize * BASELINE_Y; y < fmt.heightPt - 30; y += lineStep) {
           ctx.beginPath(); ctx.moveTo(24, y); ctx.lineTo(fmt.widthPt - 24, y); ctx.stroke();
         }
         ctx.strokeStyle = marginColor;
         ctx.beginPath(); ctx.moveTo(marginX - 10, 0); ctx.lineTo(marginX - 10, fmt.heightPt); ctx.stroke();
-      } else if (ruling === "grid") {
-        const step = 14.17;
+      } else if (ruling === "grid" || ruling === "grid_large") {
+        const step = ruling === "grid_large" ? 28.35 : 14.17;
         ctx.strokeStyle = ruleColor; ctx.lineWidth = 0.5;
         for (let x = step; x < fmt.widthPt; x += step) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, fmt.heightPt); ctx.stroke(); }
         for (let y = step; y < fmt.heightPt; y += step) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(fmt.widthPt, y); ctx.stroke(); }
@@ -1519,6 +1589,24 @@ Viele Grüße!</textarea>
         const step = 14.17;
         ctx.fillStyle = ruleColor;
         for (let x = step; x < fmt.widthPt; x += step) for (let y = step; y < fmt.heightPt; y += step) ctx.fillRect(x - 0.6, y - 0.6, 1.2, 1.2);
+      } else if (ruling === "cornell") {
+        const headY = fmt.heightPt * 0.105, footY = fmt.heightPt * 0.85, cueX = fmt.widthPt * 0.26;
+        ctx.strokeStyle = ruleColor; ctx.lineWidth = 0.65;
+        for (let y = fmt.heightPt * 0.12 + fontSize * BASELINE_Y; y < footY - 8; y += lineStep) {
+          ctx.beginPath(); ctx.moveTo(cueX, y); ctx.lineTo(fmt.widthPt - 24, y); ctx.stroke();
+        }
+        ctx.strokeStyle = marginColor; ctx.lineWidth = 1.0;
+        ctx.beginPath(); ctx.moveTo(24, headY); ctx.lineTo(fmt.widthPt - 24, headY); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(24, footY); ctx.lineTo(fmt.widthPt - 24, footY); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(cueX, headY); ctx.lineTo(cueX, footY); ctx.stroke();
+      } else if (ruling === "music") {
+        ctx.strokeStyle = ruleColor; ctx.lineWidth = 0.6;
+        for (let top = 54; top + 28 < fmt.heightPt - 40; top += 64) {
+          for (let l = 0; l < 5; l++) {
+            const y = top + l * 6.5;
+            ctx.beginPath(); ctx.moveTo(32, y); ctx.lineTo(fmt.widthPt - 32, y); ctx.stroke();
+          }
+        }
       }
 
       const page = state.pages[pageIndex];
@@ -1539,6 +1627,12 @@ Viele Grüße!</textarea>
       layoutPages();
       renderPageToCanvas(document.getElementById("previewCanvas"), state.currentPage, 1.5);
       document.getElementById("pageIndicator").textContent = `Seite ${state.currentPage + 1} / ${state.pages.length}`;
+      const statsEl = document.getElementById("statsIndicator");
+      if (statsEl) {
+        const txt = document.getElementById("textInput").value;
+        const totalStrokes = state.pages.reduce((acc, p) => acc + p.strokes.length, 0);
+        statsEl.textContent = `${txt.length} Zeichen · ${totalStrokes} Striche`;
+      }
     }
 
     // =========================================================================
@@ -1724,23 +1818,34 @@ Viele Grüße!</textarea>
       ];
     }
 
+    function getSafeDocTitle() {
+      const raw = ((document.getElementById("docTitle") || {}).value || "NibType_Notiz").trim();
+      return raw || "NibType_Notiz";
+    }
+
+    function getSafeFilename(title) {
+      return title.replace(/[\\/:*?"<>|]+/g, "_");
+    }
+
     function makeBackgroundPdfBytes(pageCount, widthPt, heightPt, ruling, paperHex, fontSize, lineMult) {
       const [pr, pg, pb] = hexToRgba01(paperHex);
       const dark = isDarkColor(paperHex);
       const lineRgb = dark ? "0.35 0.37 0.42" : "0.78 0.80 0.84";
       const marginRgb = dark ? "0.60 0.28 0.28" : "0.90 0.65 0.65";
-      const marginX = widthPt * 0.085, marginTop = heightPt * 0.085, lineStep = fontSize * lineMult;
+      const marginX = widthPt * 0.085, marginTop = heightPt * 0.085;
+      const effMult = ruling === "lined_wide" ? lineMult * 1.35 : lineMult;
+      const lineStep = fontSize * effMult;
 
       const cmds = [];
       cmds.push(`${pr.toFixed(3)} ${pg.toFixed(3)} ${pb.toFixed(3)} rg 0 0 ${widthPt.toFixed(2)} ${heightPt.toFixed(2)} re f`);
-      if (ruling === "lined") {
+      if (ruling === "lined" || ruling === "lined_wide") {
         cmds.push(`0.6 w ${lineRgb} RG`);
         for (let yTop = marginTop + fontSize * BASELINE_Y; yTop < heightPt - 30; yTop += lineStep) {
           cmds.push(`24 ${(heightPt - yTop).toFixed(2)} m ${(widthPt - 24).toFixed(2)} ${(heightPt - yTop).toFixed(2)} l S`);
         }
         cmds.push(`0.7 w ${marginRgb} RG ${(marginX - 10).toFixed(2)} 0 m ${(marginX - 10).toFixed(2)} ${heightPt.toFixed(2)} l S`);
-      } else if (ruling === "grid") {
-        const step = 14.17;
+      } else if (ruling === "grid" || ruling === "grid_large") {
+        const step = ruling === "grid_large" ? 28.35 : 14.17;
         cmds.push(`0.4 w ${lineRgb} RG`);
         for (let x = step; x < widthPt; x += step) cmds.push(`${x.toFixed(2)} 0 m ${x.toFixed(2)} ${heightPt.toFixed(2)} l S`);
         for (let y = step; y < heightPt; y += step) cmds.push(`0 ${y.toFixed(2)} m ${widthPt.toFixed(2)} ${y.toFixed(2)} l S`);
@@ -1748,6 +1853,24 @@ Viele Grüße!</textarea>
         const step = 14.17;
         cmds.push(`${lineRgb} rg`);
         for (let x = step; x < widthPt; x += step) for (let y = step; y < heightPt; y += step) cmds.push(`${(x - 0.5).toFixed(2)} ${(y - 0.5).toFixed(2)} 1.0 1.0 re f`);
+      } else if (ruling === "cornell") {
+        const headY = heightPt * 0.105, footY = heightPt * 0.85, cueX = widthPt * 0.26;
+        cmds.push(`0.6 w ${lineRgb} RG`);
+        for (let yTop = heightPt * 0.12 + fontSize * BASELINE_Y; yTop < footY - 8; yTop += lineStep) {
+          cmds.push(`${cueX.toFixed(2)} ${(heightPt - yTop).toFixed(2)} m ${(widthPt - 24).toFixed(2)} ${(heightPt - yTop).toFixed(2)} l S`);
+        }
+        cmds.push(`0.9 w ${marginRgb} RG`);
+        cmds.push(`24 ${(heightPt - headY).toFixed(2)} m ${(widthPt - 24).toFixed(2)} ${(heightPt - headY).toFixed(2)} l S`);
+        cmds.push(`24 ${(heightPt - footY).toFixed(2)} m ${(widthPt - 24).toFixed(2)} ${(heightPt - footY).toFixed(2)} l S`);
+        cmds.push(`${cueX.toFixed(2)} ${(heightPt - headY).toFixed(2)} m ${cueX.toFixed(2)} ${(heightPt - footY).toFixed(2)} l S`);
+      } else if (ruling === "music") {
+        cmds.push(`0.55 w ${lineRgb} RG`);
+        for (let top = 54; top + 28 < heightPt - 40; top += 64) {
+          for (let l = 0; l < 5; l++) {
+            const yPdf = heightPt - (top + l * 6.5);
+            cmds.push(`32 ${yPdf.toFixed(2)} m ${(widthPt - 32).toFixed(2)} ${yPdf.toFixed(2)} l S`);
+          }
+        }
       }
       const streamStr = cmds.join("\n") + "\n";
 
@@ -1772,7 +1895,9 @@ Viele Grüße!</textarea>
 
     async function buildGoodNotesZipBlob() {
       layoutPages();
-      const fmt = PAPER_SIZES[document.getElementById("paperFormat").value];
+      const fmtKey = document.getElementById("paperFormat").value;
+      const fmt = PAPER_SIZES[fmtKey] || PAPER_SIZES.a4;
+      const docTitle = getSafeDocTitle();
       const ruling = document.getElementById("paperRuling").value;
       const fontSize = parseFloat(document.getElementById("fontSize").value);
       const lineMult = parseFloat(document.getElementById("lineHeight").value);
@@ -1804,7 +1929,7 @@ Viele Grüße!</textarea>
       // ev[0]: DocumentCreated (f30)
       eventsChunks.push(pbDelimited(concatBytes(pbStr(1, docUuid), pbBytes(30, concatBytes(
         pbStr(1, docUuid),
-        pbBytes(2, concatBytes(pbStr(1, "NibType"), pbBytes(2, idMsg(2381786004)))),
+        pbBytes(2, concatBytes(pbStr(1, docTitle), pbBytes(2, idMsg(2381786004)))),
         pbBytes(3, concatBytes(pbStr(1, rootUuid), pbBytes(2, idMsg(1458063148)))),
         pbBytes(6, concatBytes(pbStr(1, "P"), pbBytes(2, idMsg(4067055813)))),
         pbBytes(7, concatBytes(pbStr(1, rootUuid), pbBytes(2, idMsg(1062486543)))),
@@ -1872,7 +1997,7 @@ Viele Grüße!</textarea>
           pbVarint(6, 1),
           pbFixed64Double(7, 29.33333396911621),
           pbBytes(8, concatBytes(pbFixed32Float(1, widthGn), pbFixed32Float(2, heightGn))),
-          pbStr(9, `${attUuid}_a4_${pIdx + 1}_${tmplUuid}`),
+          pbStr(9, `${attUuid}_${fmtKey}_${pIdx + 1}_${tmplUuid}`),
           pbFixed64Double(10, tsD++),
           pbStr(11, makeUuid()),
           pbBytes(12, concatBytes(pbFixed64Double(1, 29.33333396911621), pbBytes(2, idMsg(2937384270)))),
@@ -1992,7 +2117,7 @@ Viele Grüße!</textarea>
       )))));
       eventsChunks.push(pbDelimited(concatBytes(pbStr(1, docUuid), pbBytes(31, concatBytes(
         pbStr(1, docUuid),
-        pbBytes(2, concatBytes(pbStr(1, "NibType"), pbBytes(2, concatBytes(pbVarint(1, 2), pbVarint(2, 2010594026))))),
+        pbBytes(2, concatBytes(pbStr(1, docTitle), pbBytes(2, concatBytes(pbVarint(1, 2), pbVarint(2, 2010594026))))),
         pbFixed64Double(10, tsD++), pbStr(11, makeUuid()), pbVarint(13, deviceId), pbVarint(14, ts++), pbVarint(15, 24)
       )))));
 
@@ -2020,8 +2145,9 @@ Viele Grüße!</textarea>
       try {
         showToast("Erstelle .goodnotes-Archiv...");
         const blob = await buildGoodNotesZipBlob();
-        downloadBlob(blob, "NibType_Notiz.goodnotes");
-        showToast(`Fertig! ${state.pages.length} Seite(n) als .goodnotes exportiert.`);
+        const fname = getSafeFilename(getSafeDocTitle()) + ".goodnotes";
+        downloadBlob(blob, fname);
+        showToast(`Fertig! ${state.pages.length} Seite(n) als ${fname} exportiert.`);
       } catch (err) {
         console.error(err);
         showToast("Fehler beim GoodNotes-Export: " + err.message);
@@ -2029,14 +2155,15 @@ Viele Grüße!</textarea>
     }
 
     function handleExportPng() {
+      const base = getSafeFilename(getSafeDocTitle());
       document.getElementById("previewCanvas").toBlob((blob) => {
-        if (blob) { downloadBlob(blob, `NibType_Seite_${state.currentPage + 1}.png`); showToast("PNG heruntergeladen."); }
+        if (blob) { downloadBlob(blob, `${base}_Seite_${state.currentPage + 1}.png`); showToast("PNG heruntergeladen."); }
       }, "image/png");
     }
 
     function handleExportPdf() {
       if (!window.jspdf) { showToast("jsPDF nicht verfügbar."); return; }
-      const fmt = PAPER_SIZES[document.getElementById("paperFormat").value];
+      const fmt = PAPER_SIZES[document.getElementById("paperFormat").value] || PAPER_SIZES.a4;
       const { jsPDF } = window.jspdf;
       const pdf = new jsPDF({ orientation: fmt.widthPt > fmt.heightPt ? "landscape" : "portrait", unit: "pt", format: [fmt.widthPt, fmt.heightPt] });
       const tmp = document.createElement("canvas");
@@ -2045,7 +2172,7 @@ Viele Grüße!</textarea>
         renderPageToCanvas(tmp, i, 2.0);
         pdf.addImage(tmp.toDataURL("image/jpeg", 0.92), "JPEG", 0, 0, fmt.widthPt, fmt.heightPt);
       }
-      pdf.save("NibType_Notiz.pdf");
+      pdf.save(getSafeFilename(getSafeDocTitle()) + ".pdf");
       showToast("PDF heruntergeladen.");
     }
 
@@ -2216,15 +2343,35 @@ Viele Grüße!</textarea>
     function initEvents() {
       document.querySelectorAll("[data-tab]").forEach((btn) => btn.addEventListener("click", () => switchTab(btn.dataset.tab)));
 
-      const liveInputs = ["textInput", "paperFormat", "paperRuling", "fontSize", "penWidth", "lineHeight", "jitterLevel"];
+      const liveInputs = ["textInput", "paperFormat", "paperRuling", "fontSize", "penWidth", "lineHeight", "letterSpacing", "slantAngle", "jitterLevel"];
       for (const id of liveInputs) {
         document.getElementById(id).addEventListener("input", () => {
           document.getElementById("fontSizeVal").textContent = document.getElementById("fontSize").value;
           document.getElementById("penWidthVal").textContent = document.getElementById("penWidth").value;
           document.getElementById("lineHeightVal").textContent = document.getElementById("lineHeight").value;
+          document.getElementById("letterSpacingVal").textContent = parseFloat(document.getElementById("letterSpacing").value).toFixed(2);
+          document.getElementById("slantAngleVal").textContent = document.getElementById("slantAngle").value;
           updatePreview();
         });
       }
+
+      const PRESETS = {
+        note: "Hallo!\n\nDas ist eine Beispielnotiz aus NibType in eigener Handschrift:\n\n1. Mathematik: a² + b² = c²\n2. Physik: E = m * c²\n\nViele Grüße!",
+        math: "Formelsammlung Analysis & Geometrie\n\n1. Satz des Pythagoras: a² + b² = c²\n2. Kreisfläche: A = 3.14159 * r²\n3. Energie-Masse: E = m * c²\n4. Binomisch: (a + b)² = a² + 2ab + b²",
+        cornell: "Thema: Zellbiologie (Zusammenfassung)\n\n- Die Zelle ist der kleinste Baustein aller Lebewesen.\n- Im Zellkern liegt die Erbinformation (DNA).\n- Mitochondrien liefern Energie (ATP) für Stoffwechselprozesse.",
+        clear: "",
+      };
+      document.querySelectorAll(".preset-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const key = btn.dataset.preset;
+          document.getElementById("textInput").value = PRESETS[key] ?? "";
+          if (key === "cornell") {
+            document.getElementById("paperRuling").value = "cornell";
+          }
+          state.currentPage = 0;
+          updatePreview();
+        });
+      });
 
       document.querySelectorAll("#inkSwatches .swatch").forEach((sw) => {
         sw.addEventListener("click", () => {
