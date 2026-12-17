@@ -1,4 +1,4 @@
-# NibType
+# NibType (V1.1)
 
 **NibType** is a single-file, responsive web application for **iPad, Smartphone, and Desktop** that converts keyboard text into **your own natural handwriting** and exports directly as a native **`.goodnotes`** notebook archive, **PDF**, or **PNG**.
 
