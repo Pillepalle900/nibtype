@@ -32,8 +32,8 @@ VOICE_CUES = [
     (B(12.12), 2.20, "Natürliche Imperfektionen.", "+6%"),
     (B(16.12), 3.60, "Echte Vektor-Mathe: Brüche, Wurzeln, Griechisch.", "+8%"),
     (B(22.12), 2.35, "Viele Stiftfarben, ein Dokument.", "+8%"),
-    (B(26.12), 3.45, "PDF-Arbeitsblätter importieren – fertig als Goodnotes.", "+8%"),
-    (B(36.35), 6.40, "Version eins Punkt eins. Hundert Prozent kostenlos, Open Source und lokal im Browser.", "+6%"),
+    (B(26.12), 3.45, "PDF-Arbeitsblätter importieren – fertig als Goodnotes.", "+12%"),
+    (B(36.35), 6.40, "NibType Eins Punkt eins: hundert Prozent kostenlos, Open Source und lokal im Browser.", "+6%"),
 ]
 
 # Treffer (Beat -> Stärke) für Shake/Chroma

@@ -1,6 +1,6 @@
 """Erzeugt die Voiceover-Segmente (Edge-TTS, kostenlos, ohne API-Key).
 
-Aufruf:  python3 tts.py [Stimme]      (Standard: en-US-EmmaMultilingualNeural)
+Aufruf:  python3 tts.py [Stimme]      (V1.1-Video: de-DE-SeraphinaMultilingualNeural, muttersprachlich Deutsch)
 Die mehrsprachigen Neural-Stimmen klingen auf Deutsch deutlich natuerlicher
 und waermer als die klassische de-DE-TanjaNeural.
 """

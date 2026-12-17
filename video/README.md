@@ -44,8 +44,8 @@ Gleiche Toolchain, neue Engine – alle Bildschirminhalte sind **echte Aufnahmen
 | `render2.py` | Szenen: Hook, 6 Features, Recap, CTA; Whip-Pan-Übergänge, Shake, RGB-Split, Zoom-Punch |
 
 ```bash
-TL=timeline2 python3 tts.py                                   # Stimme
-TL=timeline2 MUSIC=pyro_slowed.mp3 python3 audio.py build/voice/timeline2_en-US-EmmaMultilingualNeural build/audio2.wav
+TL=timeline2 python3 tts.py de-DE-SeraphinaMultilingualNeural   # Stimme (muttersprachlich Deutsch)
+TL=timeline2 MUSIC=pyro_slowed.mp3 python3 audio.py build/voice/timeline2_de-DE-SeraphinaMultilingualNeural build/audio2.wav
 python3 render2.py build/v2_silent.mp4
 ffmpeg -i build/v2_silent.mp4 -i build/audio2.wav -c:v copy -c:a aac -b:a 192k -shortest out/NibType_V1.1_Update.mp4
 ```
