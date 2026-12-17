@@ -71,3 +71,5 @@ Then open `http://localhost:8080` on your computer, or `http://<YOUR_LOCAL_IP>:8
 ## Privacy
 
 Everything runs locally in your browser. No text, handwriting data, images, or exported files are ever uploaded to any external server.
+
+Private, non-commercial open-source project.
