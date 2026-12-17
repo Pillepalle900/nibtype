@@ -8,6 +8,20 @@ All processing—including template scanning, stroke vectorization, Apple LZ4 co
 
 ## Features
 
+- **Glyph Pools (Up to 3 Variants per Character):**
+  - Record or scan up to **3 distinct variants** (`V1`, `V2`, `V3`) per character via the tracing pad or multi-template upload (`Variant 1`, `Variant 2`, `Variant 3`, or `Next free slot`).
+  - Toggleable **Glyph-Pool Variation** automatically cycles through your recorded shapes so repeated letters look naturally handwritten.
+- **Toggleable Natural Imperfections (Jitter & Pen Pressure):**
+  - Master **On / Off** switch for organic variation.
+  - Adjustable baseline/size/slant jitter and selectable **Stroke Pressure Look** (`Off`, `Ballpoint`, `Fountain Pen` with downstroke emphasis exported straight to `.goodnotes`).
+- **Vector Math & LaTeX Formula Engine:**
+  - Renders fractions (`\frac{a}{b}`), roots (`\sqrt{x}`, `\sqrt[n]{x}`), superscripts & subscripts (`x^{2}`, `H_{2}O`, `x_1`), and Greek/math symbols (`\alpha`, `\beta`, `\pi`, `\sum`, `\int`, `\Delta`, `\pm`, `\to`) as true handwritten vector strokes.
+- **Inline Multi-Color Ink in One Document:**
+  - Switch pen colors mid-sentence or per answer box using inline tags (`[rot]...[/rot]`, `[blau]...[/blau]`, `[schwarz]...[/schwarz]`, `[grün]...[/grün]`, `[violett]...[/violett]`, or `[#RRGGBB]...[/]`).
+  - Every stroke carries its own RGBA color inside the `.goodnotes` archive.
+- **PDF & `.goodnotes` Worksheet Import + Answer Placement:**
+  - Import any multi-page **PDF worksheet** or existing **`.goodnotes`** template directly in the browser (via `pdf.js`).
+  - Click on the preview canvas to place & drag handwritten answer boxes onto worksheet gaps, and export a `.goodnotes` archive embedding the original PDF pages with your vector strokes on top.
 - **Fillable Handwriting Template & Auto-Scanner:**
   - Download an A4 template (`PNG` for Apple Pencil / iPad or `PDF` for printing) with 90 labeled character cells (`A–Z`, `a–z`, `ÄÖÜäöüß`, `0–9`, punctuation, and math symbols) and 4 corner registration markers.
   - Fill it out with your Apple Pencil or pen on paper, then upload the image/photo.
