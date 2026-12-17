@@ -11,7 +11,9 @@
 """
 import sys, os, json, subprocess
 import numpy as np
-from timeline import *
+import importlib
+_m = importlib.import_module(os.environ.get('TL', 'timeline'))
+globals().update({k: v for k, v in vars(_m).items() if not k.startswith('__')})
 
 SR = 44100
 rng = np.random.RandomState(7)
@@ -167,7 +169,7 @@ def duck_envelope(v, depth=.5, attack=.035, release=.42):
 # ---------------------------------------------------------------- Mix ------
 def main():
     vdir = sys.argv[1]; out = sys.argv[2]
-    music_path = sys.argv[3] if len(sys.argv) > 3 else os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "addiction_slowed.mp3")
+    music_path = sys.argv[3] if len(sys.argv) > 3 else os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", os.environ.get("MUSIC", "addiction_slowed.mp3"))
     n = int(DUR * SR)
     voice = build_voice(vdir)[:n + SR]
 

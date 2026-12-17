@@ -6,14 +6,15 @@ und waermer als die klassische de-DE-TanjaNeural.
 """
 import asyncio, ssl, os, sys, json, subprocess
 import edge_tts, edge_tts.communicate as ec
-from timeline import VOICE_CUES
+import importlib
+VOICE_CUES = importlib.import_module(os.environ.get('TL', 'timeline')).VOICE_CUES
 
 CA = "/root/.ccr/ca-bundle.crt"
 if os.path.exists(CA):                       # nur in der Cloud-Sandbox noetig
     ec.SSL_CTX = ssl.create_default_context(cafile=CA)
 PROXY = os.environ.get("HTTPS_PROXY")
 VOICE = sys.argv[1] if len(sys.argv) > 1 else "en-US-EmmaMultilingualNeural"
-OUT = f"build/voice/{VOICE}"
+OUT = f"build/voice/{os.environ.get('TL', 'timeline')}_{VOICE}"
 os.makedirs(OUT, exist_ok=True)
 
 

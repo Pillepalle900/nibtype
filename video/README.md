@@ -29,3 +29,24 @@ Der Schnitt erwartet 87,59 BPM mit dem Drop bei 5,526 s in der Datei (`MUSIC_OFF
   umgewandelt – als Stand-in fuer „deine Handschrift“. Der Scan-Ablauf im Video zeigt die echten Zwischenschritte
   (Foto → Skelett → Vektor) eines Zeichens.
 * Das Notizbuch-Mockup ist generisch gehalten (kein fremdes Logo). Im Abspann: „Inoffizielles Tool – keine Verbindung zu GoodNotes“.
+
+---
+
+# V1.1-Update-Video (9:16, 60 fps, ~27,9 s)
+
+Gleiche Toolchain, neue Engine – alle Bildschirminhalte sind **echte Aufnahmen der V1.1-App**.
+
+| Datei | Zweck |
+|---|---|
+| `capture.js`, `capture2.js`, `capture3.js`, `shots.js` | Playwright-Skripte: fahren die App headless durch (Smartphone 390×844 @3×) und legen Screenshots + Hi-Res-Seitenrenderings in `assets/ui/seq/` ab (PNGs sind nicht im Repo; mit `NODE_PATH=$(npm root -g) node capture3.js` neu erzeugen) |
+| `timeline2.py` | Beat-Raster (103,36 BPM, Drop = Beat 4), Szenen, Sprecher-Cues, SFX-Ereignisse |
+| `fx2.py` | Easing/Federn, Instrument Sans + JetBrains Mono, 3D-Perspektive (Homographie), Chips, GitHub-Icon |
+| `render2.py` | Szenen: Hook, 6 Features, Recap, CTA; Whip-Pan-Übergänge, Shake, RGB-Split, Zoom-Punch |
+
+```bash
+TL=timeline2 python3 tts.py                                   # Stimme
+TL=timeline2 MUSIC=pyro_slowed.mp3 python3 audio.py build/voice/timeline2_en-US-EmmaMultilingualNeural build/audio2.wav
+python3 render2.py build/v2_silent.mp4
+ffmpeg -i build/v2_silent.mp4 -i build/audio2.wav -c:v copy -c:a aac -b:a 192k -shortest out/NibType_V1.1_Update.mp4
+```
+Musik: `assets/pyro_slowed.mp3` (nicht im Repo; 103,36 BPM, Drop bei 18,485 s in der Datei).
